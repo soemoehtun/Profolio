@@ -1395,7 +1395,7 @@ bottom: 50px;
                             {page === "Work Experience" && (
                                 <div className="container">
                                     <div className="section page-section">
-                                        <div className="grid" style={{gridTemplateColumns:'1fr', maxWidth:'800px', margin:'0 auto'}}>
+                                        <div className="grid" style={{gridTemplateColumns:'1fr', maxWidth:'800px', margin:'0'}}>
                                             {workData.map((w, i) => (
                                                 <div key={w.id} className="stagger-item">
                                                     <WorkCard item={w} isFirst={i === 0} />

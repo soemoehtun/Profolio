@@ -887,6 +887,89 @@ bottom: 50px;
         body.hero-active {
             overflow: hidden;
         }
+
+        /* Motion inspired by the reference's staggered, sliding entrances. */
+        :root { --motion-ease: cubic-bezier(.22, 1, .36, 1); }
+        @keyframes pageEnter {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes textReveal {
+            from { opacity: 0; transform: translateY(105%) rotate(3deg); }
+            to { opacity: 1; transform: translateY(0) rotate(0); }
+        }
+        @keyframes menuEnter {
+            from { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(-12px); }
+            to { opacity: 1; clip-path: inset(0); transform: translateY(0); }
+        }
+        .page-wrap, .page-section, .page-section h2,
+        .work-card-anim, .controls-anim { animation: none; }
+        .page-content { animation: pageEnter .7s var(--motion-ease) both; }
+        .page-section h2::after {
+            transform-origin: left;
+            animation: lineReveal .8s var(--motion-ease) .15s both;
+        }
+        @keyframes lineReveal { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+        .stagger-item { animation: none; }
+        .stagger-item.reveal-pending {
+            opacity: 0;
+            translate: 0 28px;
+            transition: opacity .75s var(--motion-ease), translate .75s var(--motion-ease), transform .5s var(--motion-ease), box-shadow .5s var(--motion-ease);
+            transition-delay: var(--reveal-delay, 0ms);
+        }
+        .stagger-item.reveal-pending.is-revealed { opacity: 1; translate: 0 0; }
+        .hero-left-name > span, .hero-less-text > span {
+            display: inline-block;
+            overflow: hidden;
+            vertical-align: bottom;
+            padding-bottom: .12em;
+            margin-bottom: -.12em;
+        }
+        .scale-letter { animation: textReveal .85s var(--motion-ease) both; }
+        .nav button, .hero-links button { position: relative; }
+        .nav button::after, .hero-links button::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform .4s var(--motion-ease);
+        }
+        .nav button:hover::after, .hero-links button:hover::after,
+        .nav button:focus-visible::after, .hero-links button:focus-visible::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+        .tool-card { transition: transform .5s var(--motion-ease), box-shadow .5s var(--motion-ease); }
+        .tool-card:hover { transform: translateY(-6px); }
+        .card-preview img { transition: transform .8s var(--motion-ease); }
+        .tool-card:hover .card-preview img { transform: scale(1.04); }
+        .card-link svg, .hero-left-socials a {
+            transition: transform .4s var(--motion-ease), color .3s ease;
+        }
+        .card-link:hover svg { transform: translateY(-2px) rotate(-8deg); }
+        .hero-left-socials a:hover { transform: translateY(-3px); }
+        @media (max-width: 768px) {
+            .nav.open, .hero-links.open { animation: menuEnter .5s var(--motion-ease) both; }
+            .nav.open button, .hero-links.open button {
+                animation: pageEnter .5s var(--motion-ease) both;
+            }
+            .nav.open button:nth-child(2), .hero-links.open button:nth-child(2) { animation-delay: .045s; }
+            .nav.open button:nth-child(3), .hero-links.open button:nth-child(3) { animation-delay: .09s; }
+            .nav.open button:nth-child(4), .hero-links.open button:nth-child(4) { animation-delay: .135s; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important;
+            }
+            .stagger-item.reveal-pending { opacity: 1; translate: none; }
+        }
     </style>
 </head>
 <body>
@@ -956,7 +1039,7 @@ bottom: 50px;
             return (
                 <span className={className}>
                     {text.split('').map((char, i) => (
-                        <span key={i} className="scale-letter" style={{animationDelay: `${i * 0.04}s`}}>
+                        <span key={i} className="scale-letter" style={{animationDelay: `${Math.min(i * 0.025, 0.4)}s`}}>
                             {char === ' ' ? '\u00A0' : char}
                         </span>
                     ))}
@@ -1227,6 +1310,26 @@ bottom: 50px;
                     (t.name.toLowerCase().includes(q.toLowerCase()) || t.desc.toLowerCase().includes(q.toLowerCase()))
                 ), [q, cat]);
 
+            useEffect(() => {
+                const content = document.querySelector('.page-content');
+                if (!content || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+                const observer = new IntersectionObserver(entries => {
+                    entries.forEach(entry => {
+                        if (!entry.isIntersecting) return;
+                        entry.target.classList.add('is-revealed');
+                        observer.unobserve(entry.target);
+                    });
+                }, { root: content, threshold: 0, rootMargin: '0px 0px -24px 0px' });
+                const items = [...content.querySelectorAll('.stagger-item')];
+                items.forEach((item, index) => {
+                    if (item.classList.contains('is-revealed')) return;
+                    item.style.setProperty('--reveal-delay', `${(index % 3) * 65}ms`);
+                    item.classList.add('reveal-pending');
+                    observer.observe(item);
+                });
+                return () => observer.disconnect();
+            }, [page, q, cat]);
+
             const pages = ["Home", "Project", "Work Experience", "Certificates"];
 
             const handleNav = (p) => {
@@ -1345,7 +1448,7 @@ bottom: 50px;
                                 </div>
                             </div>
 
-                            <div className="page-content">
+                            <div key={page} className="page-content">
                             {page === "Certificates" && (
                                 <div className="container">
                                     <div className="section page-section">

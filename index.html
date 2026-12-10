@@ -985,15 +985,11 @@ bottom: 50px;
         }
 
         const tools = [
-            { id: 1, name: "Point File Creator", desc: "Create point-based maps from CSV/Excel data and export to KML format.", cats: ["Map Tools"], url: "https://point-file-creator.vercel.app/", readme: "https://github.com/soemoehtun/Point-File-Creator/blob/main/README.md", thumb: "Assets/Tools Thumbnail/Point File Creator.png" },
-            { id: 2, name: "Site to Site Distance Calculator", desc: "Calculate the precise geodetic distance between two network sites.", cats: ["Map Tools"], url: "https://site-2-site-distance-calculator.vercel.app/", readme: "https://github.com/soemoehtun/Site-2-Site-Distance-Calculator/blob/main/README.md", thumb: "Assets/Tools Thumbnail/Site To Site Distance.png" },
-            { id: 3, name: "Cell Parameter KML Export Tool", desc: "Convert site data into KML format for Google Earth visualization.", cats: ["Map Tools"], url: "https://engineering-parameter-kml-creator.vercel.app/", readme: "https://github.com/soemoehtun/Engineering-Parameter-KML-creator/blob/main/README.md", thumb: "Assets/Tools Thumbnail/Cell File Creator.png" },
-            { id: 4, name: "Sector to Site Distance Calculator", desc: "Calculate the distance from a sector antenna to a target site.", cats: ["Map Tools"], url: "https://sector-to-site-distance-calculator.vercel.app/", readme: "https://github.com/soemoehtun/Sector-To-Site-Distance-Calculator/blob/main/README.md", thumb: "Assets/Tools Thumbnail/Sector To Site Distance.png" },
-            { id: 5, name: "Cell ID Calculator", desc: "Encode and decode 2G/3G/4G/5G cell identifiers — CGI, ECGI, and NCI.", cats: ["Converter Tools", "Telecom Tools"], url: "https://cell-id-calculator.vercel.app/", readme: "https://github.com/soemoehtun/cell-id-calculator/blob/main/README.md", thumb: "Assets/Tools Thumbnail/Cell ID Calculator.png" },
-            { id: 6, name: "Gold Calculator", desc: "Calculate gold purity, value, and weight conversions easily.", cats: ["Calculator Tools"], url: "https://gold-calculator-six-pi.vercel.app/", readme: "https://github.com/soemoehtun/Gold-Calculator/blob/main/README.md", thumb: "Assets/Tools Thumbnail/Gold Calculator.png" }
+            { id: 1, name: "Engineering Parameter Creator", desc: "Create engineering parameters for radio network planning.", cats: ["Map Tools"], url: "https://engineering-parameter-creator.vercel.app/", github: "https://github.com/soemoehtun/Engineering-Parameter-Creator", thumb: "Assets/Tools Thumbnail/Cell File Creator.png" },
+            { id: 2, name: "Sector to Site Distance Calculator", desc: "Calculate the distance from a sector antenna to a target site.", cats: ["Map Tools"], url: "https://sector-to-site-distance-calculator.vercel.app/", github: "https://github.com/soemoehtun/Sector-To-Site-Distance-Calculator", thumb: "Assets/Tools Thumbnail/Sector To Site Distance.png" }
         ];
 
-        const cats = ["All", "Map Tools", "Converter Tools", "Calculator Tools", "Telecom Tools"];
+        const cats = ["All", ...new Set(tools.flatMap(t => t.cats))];
 
         function Card({ t }) {
             return (
@@ -1006,10 +1002,10 @@ bottom: 50px;
                             <span className="card-title">{t.name}</span>
                         </div>
                         <p className="card-description">{t.desc}</p>
-                        {t.readme && (
-                            <a href={t.readme} target="_blank" rel="noopener noreferrer" className="card-link" onClick={e => e.stopPropagation()}>
+                        {t.github && (
+                            <a href={t.github} target="_blank" rel="noopener noreferrer" className="card-link" onClick={e => e.stopPropagation()}>
                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg>
-                                README
+                                GitHub
                             </a>
                         )}
                     </div>

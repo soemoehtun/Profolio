@@ -4,7 +4,7 @@ export const profile = {
   tagline: 'less is more',
   bio: 'Radio Network Planning & Optimization Engineer with 7+ years of experience in 2G / 3G / 4G networks across Myanmar.',
   location: 'Yangon, Myanmar',
-  avatar: 'Assets/images/profile.png',
+  avatar: 'Assets/images/profile.webp',
   socials: [
     {
       name: 'LinkedIn',

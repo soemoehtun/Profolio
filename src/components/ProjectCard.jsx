@@ -5,7 +5,7 @@ export default function ProjectCard({ project }) {
     <article className="tool-card stagger-item">
       <div className="card-preview">
         {project.thumb && (
-          <img src={project.thumb} alt={project.name} loading="lazy" />
+          <img src={project.thumb} alt={project.name} loading="lazy" decoding="async" />
         )}
       </div>
       <div className="card-body">

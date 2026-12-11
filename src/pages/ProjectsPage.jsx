@@ -19,9 +19,9 @@ export default function ProjectsPage() {
 
   return (
     <div className="container">
-      <div className="section page-section project-section">
+      <div className="section page-section">
         <h2>Projects</h2>
-        <div className="controls controls-anim">
+        <div className="controls">
           <div className="search-wrap">
             <input
               type="text"

@@ -1,48 +1,21 @@
-export default function WorkCard({ item, isFirst }) {
+export default function WorkCard({ item }) {
   return (
-    <div className="work-card">
-      {isFirst && <h2 className="work-section-label">Work Experience</h2>}
-      <div className="card-top">
-        <div style={{ flex: 1 }}>
-          <span
-            className="card-title work-card-anim"
-            style={{ fontSize: '15px', color: 'var(--fg)' }}
-          >
-            {item.company}
-          </span>
-          <p
-            className="work-card-anim"
-            style={{
-              fontSize: '13px',
-              color: '#f2b705',
-              fontWeight: 500,
-              marginTop: 4,
-            }}
-          >
-            {item.role}
-          </p>
-          <p className="work-card-meta work-card-anim">
-            {item.period}
-            {item.location && <span>{item.location}</span>}
-          </p>
-        </div>
-      </div>
-      <ul style={{ marginTop: 14, paddingLeft: 20, listStyle: 'disc' }}>
-        {item.details.map((detail, i) => (
-          <li
-            key={i}
-            className="work-card-anim"
-            style={{
-              fontSize: '13px',
-              color: 'var(--muted)',
-              lineHeight: 1.75,
-              marginBottom: 4,
-            }}
-          >
-            {detail}
-          </li>
+    <details className="work-card" name="work-experience">
+      <summary className="work-summary">
+        <span className="work-name">
+          <strong>{item.company}</strong>
+          <span>{item.role}</span>
+        </span>
+        <span className="work-card-meta">
+          <span>{item.period}</span>
+          {item.location && <span>{item.location}</span>}
+        </span>
+      </summary>
+      <ul className="work-details">
+        {item.details.map((detail) => (
+          <li key={detail}>{detail}</li>
         ))}
       </ul>
-    </div>
+    </details>
   );
 }

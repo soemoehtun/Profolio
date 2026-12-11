@@ -3,7 +3,7 @@ import { certificates } from '../data/certificates';
 export default function CertificatesPage() {
   return (
     <div className="container">
-      <div className="section page-section certificate-section">
+      <section className="section page-section">
         <h2>Certificates</h2>
         <div className="grid cert-grid">
           {certificates.map((cert) => (
@@ -13,17 +13,20 @@ export default function CertificatesPage() {
               target="_blank"
               rel="noopener noreferrer"
               className="block cert-card stagger-item"
+              aria-label={cert.title + ' (PDF)'}
             >
               <img
                 src={cert.image}
-                alt={cert.title}
+                alt=""
                 loading="lazy"
+                decoding="async"
                 className="cert-card-img"
               />
+              <span className="cert-card-title">{cert.title}</span>
             </a>
           ))}
         </div>
-      </div>
+      </section>
     </div>
   );
 }

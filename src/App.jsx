@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import Navbar from './components/Navbar';
 import PullCord from './components/PullCord';
-import CertificatesPage from './pages/CertificatesPage';
-import ExperiencePage from './pages/ExperiencePage';
 import HomePage from './pages/HomePage';
-import ProjectsPage from './pages/ProjectsPage';
+
+const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
+const ExperiencePage = lazy(() => import('./pages/ExperiencePage'));
+const CertificatesPage = lazy(() => import('./pages/CertificatesPage'));
 
 export default function App() {
   const [page, setPage] = useState('Home');
@@ -47,9 +48,11 @@ export default function App() {
             <HomePage onNavigate={handleNavigate} />
           </section>
         )}
-        {page === 'Project' && <ProjectsPage />}
-        {page === 'Work Experience' && <ExperiencePage />}
-        {page === 'Certificates' && <CertificatesPage />}
+        <Suspense fallback={<p className="container page-loading" role="status">Loading…</p>}>
+          {page === 'Project' && <ProjectsPage />}
+          {page === 'Work Experience' && <ExperiencePage />}
+          {page === 'Certificates' && <CertificatesPage />}
+        </Suspense>
       </main>
     </div>
   );

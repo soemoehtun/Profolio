@@ -28,6 +28,8 @@ export default function HomePage({ onNavigate }) {
 
         <img
           src={profile.avatar}
+          fetchPriority="high"
+          decoding="async"
           alt={profile.name}
           className="hero-profile-img"
         />

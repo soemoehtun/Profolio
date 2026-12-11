@@ -901,6 +901,21 @@ bottom: 50px;
 
         const workData = [
             {
+                "id": 5,
+                "company": "Huawei Myanmar Co., Ltd.",
+                "role": "RAN Performance Monitoring & Optimization Engineer",
+                "period": "2025/12 – Present",
+                "location": "Yangon, Myanmar",
+                "details": [
+                    "Daily Network Traffic KPI Monitoring and Analysis – Monitor traffic trends, analyze network performance, and identify abnormal traffic changes.",
+                    "Daily Zero-Traffic Cell Monitoring and Analysis – Identify zero-traffic cells, investigate root causes, and follow up on corrective actions.",
+                    "Daily GUL Network KPI Monitoring and Analysis – Monitor GSM, UMTS, and LTE KPIs and identify network performance degradation.",
+                    "Monthly Traffic Suppression Cell Monitoring and Optimization – Analyze traffic suppression patterns, identify affected cells, and recommend optimization solutions.",
+                    "Monthly High-Load Cell Analysis and Optimization – Analyze high-load cells, monitor resource utilization, and recommend capacity optimization solutions.",
+                    "Monthly Low-Throughput KPI Monitoring and Optimization – Identify low-throughput cells, investigate performance issues, and recommend actions to improve throughput."
+                ]
+            },
+            {
                 id: 1, company: "ZTE Myanmar", role: "RAN Capacity Engineer", period: "2024/08 – Present",
                 details: [
                     "Monitored and analyzed RAN KPIs, traffic trends, and capacity utilization across 3G/4G of Ooredoo networks.",
@@ -972,7 +987,7 @@ bottom: 50px;
                         <div style={{flex:1}}>
                             <span className="card-title work-card-anim" style={{fontSize:'15px', color:'var(--fg)'}}>{item.company}</span>
                             <p className="work-card-anim" style={{fontSize:'13px', color:'#f2b705', fontWeight:500, marginTop:4}}>{item.role}</p>
-                            <p className="work-card-anim" style={{fontSize:'12px', color:'var(--muted-faint)', marginTop:2}}>{item.period}</p>
+                            <p className="work-card-anim" style={{fontSize:'12px', color:'var(--muted-faint)', marginTop:2}}>{item.period}{item.location && <span style={{display:"block"}}>{item.location}</span>}</p>
                         </div>
                     </div>
                     <ul style={{marginTop:14, paddingLeft:20, listStyle:'disc'}}>

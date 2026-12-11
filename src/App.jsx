@@ -1,11 +1,10 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import Navbar from './components/Navbar';
 import PullCord from './components/PullCord';
+import CertificatesPage from './pages/CertificatesPage';
+import ExperiencePage from './pages/ExperiencePage';
 import HomePage from './pages/HomePage';
-
-const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
-const ExperiencePage = lazy(() => import('./pages/ExperiencePage'));
-const CertificatesPage = lazy(() => import('./pages/CertificatesPage'));
+import ProjectsPage from './pages/ProjectsPage';
 
 export default function App() {
   const [page, setPage] = useState('Home');
@@ -20,13 +19,20 @@ export default function App() {
     localStorage.setItem('theme', dark ? 'dark' : 'light');
   }, [dark]);
 
+  const isHome = page === 'Home';
+
+  useEffect(() => {
+    document.body.classList.toggle('hero-active', isHome);
+    return () => document.body.classList.remove('hero-active');
+  }, [isHome]);
+
   const handleNavigate = (nextPage) => {
     setPage(nextPage);
     setMenuOpen(false);
   };
 
   return (
-    <div className="portfolio">
+    <>
       <div className="pullcord-wrap">
         <PullCord
           onPull={() => setDark((prev) => !prev)}
@@ -35,25 +41,24 @@ export default function App() {
         />
       </div>
 
-      <Navbar
-        page={page}
-        menuOpen={menuOpen}
-        onToggleMenu={() => setMenuOpen((prev) => !prev)}
-        onNavigate={handleNavigate}
-      />
+      <div className={isHome ? 'hero' : 'page-wrap'}>
+        <Navbar
+          page={page}
+          menuOpen={menuOpen}
+          onToggleMenu={() => setMenuOpen((prev) => !prev)}
+          onNavigate={handleNavigate}
+        />
 
-      <main key={page} className="page-content" tabIndex={0}>
-        {page === 'Home' && (
-          <section className="hero" aria-label="Home">
-            <HomePage onNavigate={handleNavigate} />
-          </section>
+        {isHome ? (
+          <HomePage onNavigate={handleNavigate} />
+        ) : (
+          <main className="page-content">
+            {page === 'Project' && <ProjectsPage />}
+            {page === 'Work Experience' && <ExperiencePage />}
+            {page === 'Certificates' && <CertificatesPage />}
+          </main>
         )}
-        <Suspense fallback={<p className="container page-loading" role="status">Loading…</p>}>
-          {page === 'Project' && <ProjectsPage />}
-          {page === 'Work Experience' && <ExperiencePage />}
-          {page === 'Certificates' && <CertificatesPage />}
-        </Suspense>
-      </main>
-    </div>
+      </div>
+    </>
   );
 }

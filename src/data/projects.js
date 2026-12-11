@@ -6,7 +6,7 @@ export const projects = [
     cats: ['Map Tools'],
     url: 'https://engineering-parameter-creator.vercel.app/',
     github: 'https://github.com/soemoehtun/Engineering-Parameter-Creator',
-    thumb: 'Assets/Tools Thumbnail/Cell File Creator.webp',
+    thumb: 'Assets/Tools Thumbnail/Cell File Creator.png',
   },
   {
     id: 2,
@@ -15,7 +15,7 @@ export const projects = [
     cats: ['Map Tools'],
     url: 'https://sector-to-site-distance-calculator.vercel.app/',
     github: 'https://github.com/soemoehtun/Sector-To-Site-Distance-Calculator',
-    thumb: 'Assets/Tools Thumbnail/Sector To Site Distance.webp',
+    thumb: 'Assets/Tools Thumbnail/Sector To Site Distance.png',
   },
   {
     id: 3,
@@ -24,7 +24,7 @@ export const projects = [
     cats: ['Map Tools'],
     url: 'https://point-file-creator.vercel.app/',
     github: 'https://github.com/soemoehtun/Point-File-Creator',
-    thumb: 'Assets/Tools Thumbnail/Point File Creator.webp',
+    thumb: 'Assets/Tools Thumbnail/Point File Creator.png',
   },
 ];
 

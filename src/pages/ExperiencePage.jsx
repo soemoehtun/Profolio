@@ -4,14 +4,22 @@ import { workExperience } from '../data/experience';
 export default function ExperiencePage() {
   return (
     <div className="container">
-      <section className="section page-section">
-        <h2>Work Experience</h2>
-        <div className="experience-list">
-          {workExperience.map((item) => (
-            <WorkCard key={item.id} item={item} />
+      <div className="section page-section">
+        <div
+          className="grid"
+          style={{
+            gridTemplateColumns: '1fr',
+            maxWidth: '800px',
+            margin: '0 auto',
+          }}
+        >
+          {workExperience.map((item, index) => (
+            <div key={item.id} className="stagger-item">
+              <WorkCard item={item} isFirst={index === 0} />
+            </div>
           ))}
         </div>
-      </section>
+      </div>
     </div>
   );
 }

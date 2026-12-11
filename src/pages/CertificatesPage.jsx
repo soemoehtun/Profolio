@@ -3,7 +3,7 @@ import { certificates } from '../data/certificates';
 export default function CertificatesPage() {
   return (
     <div className="container">
-      <div className="section page-section">
+      <div className="section page-section certificate-section">
         <h2>Certificates</h2>
         <div className="grid cert-grid">
           {certificates.map((cert) => (

@@ -19,7 +19,7 @@ export default function ProjectsPage() {
 
   return (
     <div className="container">
-      <div className="section page-section">
+      <div className="section page-section project-section">
         <h2>Projects</h2>
         <div className="controls controls-anim">
           <div className="search-wrap">
@@ -44,7 +44,7 @@ export default function ProjectsPage() {
             ))}
           </div>
         </div>
-        <div className="grid grid-4col">
+        <div className="grid project-grid">
           {filtered.length > 0 ? (
             filtered.map((project) => (
               <ProjectCard key={project.id} project={project} />

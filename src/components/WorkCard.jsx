@@ -21,15 +21,9 @@ export default function WorkCard({ item, isFirst }) {
           >
             {item.role}
           </p>
-          <p
-            className="work-card-anim"
-            style={{
-              fontSize: '12px',
-              color: 'var(--muted-faint)',
-              marginTop: 2,
-            }}
-          >
+          <p className="work-card-meta work-card-anim">
             {item.period}
+            {item.location && <span>{item.location}</span>}
           </p>
         </div>
       </div>

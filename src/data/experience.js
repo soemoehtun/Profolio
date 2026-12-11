@@ -1,5 +1,20 @@
 export const workExperience = [
   {
+    id: 5,
+    company: 'Huawei Myanmar Co., Ltd.',
+    role: 'RAN Performance Monitoring & Optimization Engineer',
+    period: '2025/12 – Present',
+    location: 'Yangon, Myanmar',
+    details: [
+      'Daily Network Traffic KPI Monitoring and Analysis – Monitor traffic trends, analyze network performance, and identify abnormal traffic changes.',
+      'Daily Zero-Traffic Cell Monitoring and Analysis – Identify zero-traffic cells, investigate root causes, and follow up on corrective actions.',
+      'Daily GUL Network KPI Monitoring and Analysis – Monitor GSM, UMTS, and LTE KPIs and identify network performance degradation.',
+      'Monthly Traffic Suppression Cell Monitoring and Optimization – Analyze traffic suppression patterns, identify affected cells, and recommend optimization solutions.',
+      'Monthly High-Load Cell Analysis and Optimization – Analyze high-load cells, monitor resource utilization, and recommend capacity optimization solutions.',
+      'Monthly Low-Throughput KPI Monitoring and Optimization – Identify low-throughput cells, investigate performance issues, and recommend actions to improve throughput.',
+    ],
+  },
+  {
     id: 1,
     company: 'ZTE Myanmar',
     role: 'RAN Capacity Engineer',

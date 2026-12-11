@@ -604,22 +604,15 @@ body {
   flex-direction: column;
 }
 
-.portfolio-scroll {
+.page-content {
   position: relative;
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  scroll-behavior: smooth;
 }
 
-.portfolio-scroll > section {
+.page-content > .hero {
   min-height: 100%;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .portfolio-scroll {
-    scroll-behavior: auto;
-  }
 }
 
 .page-section {
@@ -919,6 +912,16 @@ body {
 }
 
 /* Work cards */
+.work-card-meta {
+  margin-top: 2px;
+  color: var(--muted-faint);
+  font-size: 12px;
+}
+
+.work-card-meta span {
+  display: block;
+}
+
 .work-section-label {
   font-size: 18px;
   font-weight: 700;

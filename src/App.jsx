@@ -1,15 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import Navbar from './components/Navbar';
 import PullCord from './components/PullCord';
-import { pages } from './data/profile';
 import CertificatesPage from './pages/CertificatesPage';
 import ExperiencePage from './pages/ExperiencePage';
 import HomePage from './pages/HomePage';
 import ProjectsPage from './pages/ProjectsPage';
 
 export default function App() {
-  const scrollRef = useRef(null);
-  const [page, setPage] = useState(pages[0]);
+  const [page, setPage] = useState('Home');
   const [menuOpen, setMenuOpen] = useState(false);
   const [dark, setDark] = useState(() => {
     const saved = localStorage.getItem('theme');
@@ -22,21 +20,8 @@ export default function App() {
   }, [dark]);
 
   const handleNavigate = (nextPage) => {
+    setPage(nextPage);
     setMenuOpen(false);
-    requestAnimationFrame(() => {
-      const scroller = scrollRef.current;
-      const section = scroller?.children[pages.indexOf(nextPage)];
-      if (section) scroller.scrollTo({ top: section.offsetTop });
-    });
-  };
-
-  const handleScroll = (event) => {
-    const { children, scrollTop, clientHeight } = event.currentTarget;
-    const activeLine = scrollTop + clientHeight / 3;
-    const activeIndex = Array.from(children).findLastIndex(
-      (section) => section.offsetTop <= activeLine
-    );
-    setPage(pages[Math.max(0, activeIndex)]);
   };
 
   return (
@@ -56,19 +41,15 @@ export default function App() {
         onNavigate={handleNavigate}
       />
 
-      <main className="portfolio-scroll" ref={scrollRef} onScroll={handleScroll} tabIndex={0}>
-        <section className="hero" aria-label={pages[0]}>
-          <HomePage onNavigate={handleNavigate} />
-        </section>
-        <section aria-label={pages[1]}>
-          <ProjectsPage />
-        </section>
-        <section aria-label={pages[2]}>
-          <ExperiencePage />
-        </section>
-        <section aria-label={pages[3]}>
-          <CertificatesPage />
-        </section>
+      <main key={page} className="page-content" tabIndex={0}>
+        {page === 'Home' && (
+          <section className="hero" aria-label="Home">
+            <HomePage onNavigate={handleNavigate} />
+          </section>
+        )}
+        {page === 'Project' && <ProjectsPage />}
+        {page === 'Work Experience' && <ExperiencePage />}
+        {page === 'Certificates' && <CertificatesPage />}
       </main>
     </div>
   );

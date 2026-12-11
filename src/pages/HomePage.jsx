@@ -1,51 +1,10 @@
 import ScaleLetterText from '../components/ScaleLetterText';
 import SocialLinks from '../components/SocialLinks';
-import { pages, profile } from '../data/profile';
+import { profile } from '../data/profile';
 
-export default function HomePage({
-  page,
-  menuOpen,
-  onToggleMenu,
-  onNavigate,
-}) {
+export default function HomePage({ onNavigate }) {
   return (
-    <div className="hero">
-      <nav className="hero-nav" aria-label="Main navigation">
-        <button
-          type="button"
-          className="hero-logo logo-btn"
-          onClick={() => onNavigate('Home')}
-          aria-label="Go to Home"
-        >
-          {profile.logo}
-        </button>
-        <div className="hero-nav-right">
-          <button
-            type="button"
-            className={'hero-menu-toggle' + (menuOpen ? ' open' : '')}
-            onClick={onToggleMenu}
-            aria-label="Toggle menu"
-            aria-expanded={menuOpen}
-          >
-            <span />
-            <span />
-            <span />
-          </button>
-        </div>
-        <div className={'hero-links' + (menuOpen ? ' open' : '')}>
-          {pages.map((p) => (
-            <button
-              type="button"
-              key={p}
-              className={page === p ? 'active' : ''}
-              onClick={() => onNavigate(p)}
-            >
-              {p}
-            </button>
-          ))}
-        </div>
-      </nav>
-
+    <>
       <div className="hero-stage">
         <div className="hero-less-text" aria-hidden="true">
           <ScaleLetterText text={profile.tagline} />
@@ -80,6 +39,6 @@ export default function HomePage({
           <div className="hero-location">{profile.location}</div>
         </div>
       </div>
-    </div>
+    </>
   );
 }

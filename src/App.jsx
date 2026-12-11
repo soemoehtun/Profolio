@@ -41,28 +41,24 @@ export default function App() {
         />
       </div>
 
-      {isHome ? (
-        <HomePage
+      <div className={isHome ? 'hero' : 'page-wrap'}>
+        <Navbar
           page={page}
           menuOpen={menuOpen}
           onToggleMenu={() => setMenuOpen((prev) => !prev)}
           onNavigate={handleNavigate}
         />
-      ) : (
-        <div className="page-wrap">
-          <Navbar
-            page={page}
-            menuOpen={menuOpen}
-            onToggleMenu={() => setMenuOpen((prev) => !prev)}
-            onNavigate={handleNavigate}
-          />
+
+        {isHome ? (
+          <HomePage onNavigate={handleNavigate} />
+        ) : (
           <main className="page-content">
             {page === 'Project' && <ProjectsPage />}
             {page === 'Work Experience' && <ExperiencePage />}
             {page === 'Certificates' && <CertificatesPage />}
           </main>
-        </div>
-      )}
+        )}
+      </div>
     </>
   );
 }
